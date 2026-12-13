@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { totalQuestions } from "@/data";
 import { ProgressProvider } from "@/lib/progress";
 
 const geistSans = Geist({
@@ -21,8 +22,7 @@ const siteUrl =
 
 const siteTitle =
   "Concurso TI PI | Atalhos, questões e fé para o concurso do Piauí";
-const siteDescription =
-  "Guia de atalhos com flashcards, banco com 518 questões de Técnico em Informática, simulados e orações para o Concurso Unificado do Piauí (COPESE).";
+const siteDescription = `Guia de atalhos com flashcards, banco com ${totalQuestions} questões únicas de Técnico em Informática, simulados e orações para o Concurso Unificado do Piauí (COPESE).`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

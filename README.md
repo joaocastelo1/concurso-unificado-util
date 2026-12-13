@@ -11,7 +11,7 @@ Site de estudos para o **Concurso Unificado do Piauí — Técnico em Informáti
 - **Guia de atalhos** com 223 atalhos de Windows, Office e LibreOffice, busca, filtros e progresso.
 - **Flashcards** dos atalhos com virar cartão, embaralhar, marcar “Já sei” e “Revisar”.
 - **Quiz rápido** de atalhos com comentários.
-- **Banco de 518 questões** autorais com filtros por disciplina, nível, situação e comentários.
+- **Banco de 539 questões únicas** (360 conceitos + 179 atalhos), sem repetição de resposta correta, com filtros por disciplina, nível, situação e comentários.
 - **Simulado cronometrado** por disciplina, com resultado e revisão comentada.
 - **Orações diárias** com leitura, áudio, cópia e compartilhamento.
 - **Jornada de fé** com oração profética, palavra e declaração de fé para imprimir.
@@ -69,7 +69,7 @@ O arquivo [`src/app/opengraph-image.tsx`](./src/app/opengraph-image.tsx) gera a 
 src/
   app/           páginas (início, atalhos, questões, simulado, orações, jornada)
   components/    interface e módulos interativos
-  data/          dados extraídos dos materiais originais
+  data/          conceitos, atalhos, orações e gerador do banco único de questões
   lib/           Supabase e progresso do usuário
 supabase/
   schema.sql     tabelas, índices e políticas RLS

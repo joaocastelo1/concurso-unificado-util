@@ -5,8 +5,7 @@ import { subjects, totalQuestions } from "@/data";
 
 export const metadata: Metadata = {
   title: "Banco de Questões",
-  description:
-    "518 questões autorais de Técnico em Informática com filtros por disciplina, nível, situação e comentários para revisar cada resposta.",
+  description: `${totalQuestions} questões únicas de Técnico em Informática com filtros por disciplina, nível, situação e comentários para revisar cada resposta.`,
 };
 
 export default function QuestoesPage() {

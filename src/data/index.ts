@@ -1,6 +1,19 @@
 import shortcutsJson from "./shortcuts.json";
-import questionsJson from "./questions.json";
 import prayersJson from "./prayers.json";
+import { conceptSubjects } from "./concepts";
+import {
+  generatedQuestions,
+  generatedQuestionStats,
+} from "./generate-questions";
+import type { Question } from "./types";
+
+export type {
+  Concept,
+  Question,
+  QuestionLevel,
+  QuestionOption,
+  SubjectConcepts,
+} from "./types";
 
 export type ShortcutGroupData = {
   cat: string;
@@ -26,23 +39,6 @@ export type ShortcutCategory = {
   name: string;
   slug: string;
   count: number;
-};
-
-export type QuestionOption = {
-  letter: string;
-  text: string;
-};
-
-export type Question = {
-  id: string;
-  subject: string;
-  topic: string;
-  prompt: string;
-  options: QuestionOption[];
-  correctIndex: number;
-  explanation: string;
-  level: "Fácil" | "Médio" | "Difícil";
-  source: string;
 };
 
 export type PrayerKey = "procrastinacao" | "concurso" | "curta";
@@ -90,19 +86,13 @@ export const shortcutsById = new Map(
 
 export const totalShortcuts = allShortcuts.length;
 
-export const subjects = questionsJson.subjects as string[];
+export const subjects = conceptSubjects.map((subject) => subject.subject);
 
-export const questions = questionsJson.questions as Question[];
+export const questions: Question[] = generatedQuestions;
 
 export const totalQuestions = questions.length;
 
-export const curatedQuestions = questions.filter((question) =>
-  question.id.startsWith("inicial-"),
-);
-
-export const expandedQuestions = questions.filter(
-  (question) => !question.id.startsWith("inicial-"),
-);
+export const questionStats = generatedQuestionStats;
 
 export const prayers = prayersJson as Record<PrayerKey, Prayer>;
 

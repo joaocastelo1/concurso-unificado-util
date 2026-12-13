@@ -14,9 +14,8 @@ import {
 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import {
-  curatedQuestions,
-  expandedQuestions,
   levels,
+  questionStats,
   questions,
   subjects,
   totalQuestions,
@@ -31,7 +30,7 @@ type ResponseState = {
   submitted: boolean;
 };
 
-type SourceFilter = "all" | "curadas" | "ampliado";
+type SourceFilter = "all" | "conceitos" | "atalhos";
 type StatusFilter = "all" | "novas" | "erradas" | "acertadas";
 
 const PAGE_SIZE = 10;
@@ -100,9 +99,9 @@ export function QuestionsClient() {
       if (subject !== "all" && question.subject !== subject) return false;
       if (level !== "all" && question.level !== level) return false;
 
-      const isCurated = question.id.startsWith("inicial-");
-      if (source === "curadas" && !isCurated) return false;
-      if (source === "ampliado" && isCurated) return false;
+      const isConcept = question.id.startsWith("conceito-");
+      if (source === "conceitos" && !isConcept) return false;
+      if (source === "atalhos" && isConcept) return false;
 
       const latest = latestByQuestion.get(question.id);
       if (status === "novas" && latest) return false;
@@ -194,7 +193,7 @@ export function QuestionsClient() {
           icon={BookOpenCheck}
           value={totalQuestions}
           label="questões no banco"
-          hint={`${curatedQuestions.length} curadas + ${expandedQuestions.length} ampliadas`}
+          hint={`${questionStats.concepts} conceitos + ${questionStats.shortcuts} atalhos`}
         />
         <StatCard
           icon={Target}
@@ -222,10 +221,10 @@ export function QuestionsClient() {
       <div className="mt-5 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
         <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
         <p className="leading-relaxed">
-          <b>Conteúdo de revisão:</b> as 18 primeiras questões são autorais e
-          diretas. As 500 questões do banco ampliado são variações de
-          treinamento do mesmo objetivo de aprendizagem e não representam
-          questões oficiais da COPESE.
+          <b>Banco único e sem repetições:</b> são {totalQuestions} questões
+          diferentes, com resposta correta exclusiva cada uma. O conteúdo cobre
+          conceitos e atalhos de TI alinhados ao edital da COPESE e é material
+          autoral de revisão, não questões oficiais.
         </p>
       </div>
 
@@ -319,12 +318,12 @@ export function QuestionsClient() {
             [
               { id: "all", label: `Todas (${questions.length})` },
               {
-                id: "curadas",
-                label: `Curadas (${curatedQuestions.length})`,
+                id: "conceitos",
+                label: `Conceitos (${questionStats.concepts})`,
               },
               {
-                id: "ampliado",
-                label: `Banco ampliado (${expandedQuestions.length})`,
+                id: "atalhos",
+                label: `Atalhos (${questionStats.shortcuts})`,
               },
             ] as { id: SourceFilter; label: string }[]
           ).map((item) => (

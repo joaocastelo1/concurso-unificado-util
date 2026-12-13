@@ -41,8 +41,7 @@ const modules = [
     href: "/questoes",
     icon: BookOpenCheck,
     title: "Banco de questões",
-    description:
-      "518 questões autorais de Técnico em Informática, com filtros, comentários e acompanhamento de acertos.",
+    description: `${totalQuestions} questões únicas de Técnico em Informática, com filtros, comentários e acompanhamento de acertos.`,
     tag: "9 disciplinas",
     color: "bg-emerald-50 text-emerald-700",
   },
@@ -123,9 +122,9 @@ export default function Home() {
             </h1>
 
             <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-slate-300 sm:text-lg">
-              Atalhos com flashcards, 518 questões comentadas, simulados e
-              orações para estudar com técnica, constância e fé — do primeiro
-              revisão até o dia da prova.
+              Atalhos com flashcards, {totalQuestions} questões comentadas,
+              simulados e orações para estudar com técnica, constância e fé — da
+              primeira revisão até o dia da prova.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

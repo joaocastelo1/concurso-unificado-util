@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
+import { totalQuestions, totalShortcuts } from "@/data";
 
-export const alt =
-  "Concurso TI PI — atalhos, flashcards, 518 questões e orações para o concurso do Piauí";
+export const alt = `Concurso TI PI — atalhos, flashcards, ${totalQuestions} questões e orações para o concurso do Piauí`;
 export const size = {
   width: 1200,
   height: 630,
@@ -130,9 +130,9 @@ export default function OpenGraphImage() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           {[
-            "223 atalhos",
+            `${totalShortcuts} atalhos`,
             "Flashcards",
-            "518 questões",
+            `${totalQuestions} questões`,
             "Simulados",
             "Orações",
           ].map((item) => (

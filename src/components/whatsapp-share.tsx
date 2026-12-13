@@ -1,9 +1,9 @@
 "use client";
 
 import { MessageCircle } from "lucide-react";
+import { totalQuestions } from "@/data";
 
-const DEFAULT_TEXT =
-  "Estou estudando para o Concurso Unificado do Piauí (Técnico em Informática). Atalhos, flashcards, 500+ questões e orações em um só lugar:";
+const DEFAULT_TEXT = `Estou estudando para o Concurso Unificado do Piauí (Técnico em Informática). Atalhos, flashcards, ${totalQuestions} questões e orações em um só lugar:`;
 
 export function WhatsAppShare({
   text = DEFAULT_TEXT,
