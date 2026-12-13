@@ -153,7 +153,7 @@ export default function Home() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Cloud className="h-4 w-4 text-sky-400" />
-                Progresso sincronizado
+                Sem tela de login
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Trophy className="h-4 w-4 text-gold" />

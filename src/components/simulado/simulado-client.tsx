@@ -106,6 +106,8 @@ export function SimuladoClient() {
       return;
     }
 
+    setElapsed(Math.floor((Date.now() - run.startedAt) / 1000));
+
     run.questions.forEach((question) => {
       const selected = run.answers[question.id];
       if (selected === null || selected === undefined) return;

@@ -17,6 +17,7 @@ Site de estudos para o **Concurso Unificado do Piauí — Técnico em Informáti
 - **Jornada de fé** com oração profética, palavra e declaração de fé para imprimir.
 - **Compartilhamento no WhatsApp** com cartão Open Graph e logo do projeto.
 - **Progresso online no Supabase** (atalhos, flashcards e tentativas), com fallback local.
+- **Sem tela de login:** o visitante não precisa criar conta. Com o Supabase ativo, o app usa uma sessão anônima invisível apenas para salvar o progresso.
 
 ## Rodar localmente
 
