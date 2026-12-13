@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# concurso-unificado-util
 
-## Getting Started
+**Site publicado:** https://concurso-ti-piaui.vercel.app
 
-First, run the development server:
+Site de estudos para o **Concurso Unificado do Piauí — Técnico em Informática (COPESE)**, feito com **Next.js 16, React 19, TypeScript e Tailwind CSS 4**.
+
+> **Importante (Windows):** rode os comandos abaixo dentro da pasta `concurso-ti-piaui`, onde está o `package.json`. Se você executar `npm run dev` na pasta de cima, o npm não encontra o projeto e o comando não funciona.
+
+## O que tem no site
+
+- **Guia de atalhos** com 223 atalhos de Windows, Office e LibreOffice, busca, filtros e progresso.
+- **Flashcards** dos atalhos com virar cartão, embaralhar, marcar “Já sei” e “Revisar”.
+- **Quiz rápido** de atalhos com comentários.
+- **Banco de 518 questões** autorais com filtros por disciplina, nível, situação e comentários.
+- **Simulado cronometrado** por disciplina, com resultado e revisão comentada.
+- **Orações diárias** com leitura, áudio, cópia e compartilhamento.
+- **Jornada de fé** com oração profética, palavra e declaração de fé para imprimir.
+- **Compartilhamento no WhatsApp** com cartão Open Graph e logo do projeto.
+- **Progresso online no Supabase** (atalhos, flashcards e tentativas), com fallback local.
+
+## Rodar localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Para conferir a versão de produção:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Configurar o Supabase
 
-To learn more about Next.js, take a look at the following resources:
+O site funciona sem banco (progresso no navegador). Para sincronizar na nuvem:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Crie um projeto em [supabase.com](https://supabase.com).
+2. Em **SQL Editor**, execute todo o arquivo [`supabase/schema.sql`](./supabase/schema.sql).
+3. Em **Authentication > Providers**, ative **Anonymous Sign-ins**.
+4. Em **Project Settings > API**, copie a URL e a chave **anon public**.
+5. Crie um arquivo `.env.local`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://SEU-PROJETO.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=SUA_CHAVE_ANON_PUBLICA
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
 
-## Deploy on Vercel
+O banco guarda somente o progresso: atalhos estudados, flashcards dominados e tentativas de questões. Nunca use a chave `service_role` no frontend.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy na Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Importe o repositório na [Vercel](https://vercel.com/new).
+2. Adicione as variáveis de ambiente acima em **Settings > Environment Variables**.
+3. Faça o deploy. O `NEXT_PUBLIC_SITE_URL` deve ser a URL final do projeto para o cartão de compartilhamento sair correto.
+
+## WhatsApp e logo
+
+O arquivo [`src/app/opengraph-image.tsx`](./src/app/opengraph-image.tsx) gera a imagem 1200×630 usada na prévia do link. O botão **Compartilhar no WhatsApp** envia a URL do site com uma mensagem pronta; o WhatsApp busca a imagem e a descrição definidas nos metadados.
+
+## Estrutura
+
+```txt
+src/
+  app/           páginas (início, atalhos, questões, simulado, orações, jornada)
+  components/    interface e módulos interativos
+  data/          dados extraídos dos materiais originais
+  lib/           Supabase e progresso do usuário
+supabase/
+  schema.sql     tabelas, índices e políticas RLS
+scripts/
+  extract-data.mjs  extrai dados dos HTMLs originais
+```
+
+## Aviso
+
+As questões e os comentários são materiais autorais de revisão e não representam provas oficiais da COPESE. Confira sempre o edital e as fontes oficiais do concurso.

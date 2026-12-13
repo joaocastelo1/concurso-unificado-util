@@ -1,0 +1,1041 @@
+{
+  "groups": [
+    {
+      "cat": "Atalhos gerais",
+      "items": [
+        [
+          "Ctrl + C",
+          "Copiar seleção"
+        ],
+        [
+          "Ctrl + X",
+          "Recortar seleção"
+        ],
+        [
+          "Ctrl + V",
+          "Colar"
+        ],
+        [
+          "Ctrl + Z",
+          "Desfazer"
+        ],
+        [
+          "Ctrl + Y",
+          "Refazer"
+        ],
+        [
+          "Ctrl + A",
+          "Selecionar tudo"
+        ],
+        [
+          "Ctrl + S",
+          "Salvar"
+        ],
+        [
+          "Ctrl + P",
+          "Imprimir"
+        ],
+        [
+          "Ctrl + N",
+          "Criar novo documento ou janela, conforme o programa"
+        ],
+        [
+          "Ctrl + O",
+          "Abrir arquivo"
+        ],
+        [
+          "Ctrl + F",
+          "Localizar"
+        ],
+        [
+          "Ctrl + H",
+          "Localizar e substituir, em programas compatíveis"
+        ],
+        [
+          "Ctrl + W",
+          "Fechar documento ou guia"
+        ],
+        [
+          "Alt + F4",
+          "Fechar janela ou programa ativo"
+        ],
+        [
+          "Alt + Tab",
+          "Alternar entre janelas abertas"
+        ],
+        [
+          "Ctrl + Shift + Esc",
+          "Abrir Gerenciador de Tarefas"
+        ],
+        [
+          "Ctrl + Alt + Delete",
+          "Abrir tela de segurança do Windows"
+        ],
+        [
+          "F1",
+          "Abrir ajuda, quando disponível"
+        ],
+        [
+          "F2",
+          "Renomear item selecionado no Explorador"
+        ],
+        [
+          "F5",
+          "Atualizar conteúdo, em vários programas"
+        ],
+        [
+          "Shift + Delete",
+          "Excluir sem enviar à Lixeira"
+        ],
+        [
+          "Esc",
+          "Cancelar operação ou fechar menu"
+        ]
+      ]
+    },
+    {
+      "cat": "Windows 10 e 11",
+      "items": [
+        [
+          "Win",
+          "Abrir menu Iniciar"
+        ],
+        [
+          "Win + D",
+          "Mostrar ou ocultar área de trabalho"
+        ],
+        [
+          "Win + E",
+          "Abrir Explorador de Arquivos"
+        ],
+        [
+          "Win + R",
+          "Abrir Executar"
+        ],
+        [
+          "Win + I",
+          "Abrir Configurações"
+        ],
+        [
+          "Win + L",
+          "Bloquear computador"
+        ],
+        [
+          "Win + S",
+          "Abrir Pesquisa"
+        ],
+        [
+          "Win + X",
+          "Abrir menu de acesso rápido"
+        ],
+        [
+          "Win + Tab",
+          "Abrir Visão de Tarefas"
+        ],
+        [
+          "Win + M",
+          "Minimizar todas as janelas"
+        ],
+        [
+          "Win + Shift + M",
+          "Restaurar janelas minimizadas"
+        ],
+        [
+          "Win + P",
+          "Escolher modo de exibição/projeção"
+        ],
+        [
+          "Win + V",
+          "Abrir histórico da área de transferência"
+        ],
+        [
+          "Win + K",
+          "Abrir conexão com dispositivos sem fio compatíveis"
+        ],
+        [
+          "Win + U",
+          "Abrir configurações de acessibilidade"
+        ],
+        [
+          "Win + G",
+          "Abrir Xbox Game Bar"
+        ],
+        [
+          "Win + H",
+          "Iniciar digitação por voz"
+        ],
+        [
+          "Win + .",
+          "Abrir painel de emojis"
+        ],
+        [
+          "Win + Espaço",
+          "Alternar idioma/layout do teclado"
+        ],
+        [
+          "Win + Shift + S",
+          "Capturar parte da tela"
+        ],
+        [
+          "Win + Ctrl + D",
+          "Criar área de trabalho virtual"
+        ],
+        [
+          "Win + Ctrl + F4",
+          "Fechar área de trabalho virtual atual"
+        ],
+        [
+          "Win + Ctrl + ← / →",
+          "Alternar entre áreas de trabalho virtuais"
+        ],
+        [
+          "Win + ↑",
+          "Maximizar janela"
+        ],
+        [
+          "Win + ↓",
+          "Minimizar/restaurar janela"
+        ],
+        [
+          "Win + ← / →",
+          "Encaixar janela à esquerda/direita"
+        ],
+        [
+          "Win + Z",
+          "Abrir layouts de encaixe no Windows 11"
+        ],
+        [
+          "Win + A",
+          "Abrir configurações rápidas no Windows 11"
+        ],
+        [
+          "Win + N",
+          "Abrir notificações e calendário no Windows 11"
+        ],
+        [
+          "Win + W",
+          "Abrir Widgets no Windows 11"
+        ]
+      ]
+    },
+    {
+      "cat": "Explorador de Arquivos",
+      "items": [
+        [
+          "Win + E",
+          "Abrir Explorador de Arquivos"
+        ],
+        [
+          "Ctrl + N",
+          "Abrir nova janela"
+        ],
+        [
+          "Ctrl + Shift + N",
+          "Criar nova pasta"
+        ],
+        [
+          "Ctrl + W",
+          "Fechar janela"
+        ],
+        [
+          "Alt + ←",
+          "Voltar para a pasta anterior"
+        ],
+        [
+          "Alt + →",
+          "Avançar para a próxima pasta"
+        ],
+        [
+          "Alt + ↑",
+          "Subir um nível de pasta"
+        ],
+        [
+          "F2",
+          "Renomear arquivo ou pasta"
+        ],
+        [
+          "F5",
+          "Atualizar janela"
+        ],
+        [
+          "Alt + Enter",
+          "Abrir propriedades do item selecionado"
+        ],
+        [
+          "Ctrl + A",
+          "Selecionar todos os itens"
+        ],
+        [
+          "Delete",
+          "Enviar item para a Lixeira"
+        ],
+        [
+          "Shift + Delete",
+          "Excluir permanentemente"
+        ],
+        [
+          "Ctrl + E",
+          "Selecionar caixa de pesquisa em versões compatíveis"
+        ]
+      ]
+    },
+    {
+      "cat": "Edição e formatação",
+      "items": [
+        [
+          "Ctrl + B",
+          "Aplicar negrito em muitos editores"
+        ],
+        [
+          "Ctrl + I",
+          "Aplicar itálico"
+        ],
+        [
+          "Ctrl + U",
+          "Aplicar sublinhado"
+        ],
+        [
+          "Ctrl + E",
+          "Centralizar texto em editores compatíveis"
+        ],
+        [
+          "Ctrl + L",
+          "Alinhar à esquerda em editores compatíveis"
+        ],
+        [
+          "Ctrl + R",
+          "Alinhar à direita em editores compatíveis"
+        ],
+        [
+          "Ctrl + J",
+          "Justificar texto em editores compatíveis"
+        ],
+        [
+          "Ctrl + K",
+          "Inserir hiperlink em programas compatíveis"
+        ],
+        [
+          "Ctrl + Home",
+          "Ir ao início do documento"
+        ],
+        [
+          "Ctrl + End",
+          "Ir ao final do documento"
+        ],
+        [
+          "Home",
+          "Ir ao início da linha"
+        ],
+        [
+          "End",
+          "Ir ao final da linha"
+        ],
+        [
+          "Ctrl + Backspace",
+          "Apagar palavra anterior"
+        ],
+        [
+          "Ctrl + Delete",
+          "Apagar próxima palavra"
+        ],
+        [
+          "Shift + Setas",
+          "Selecionar texto por caracteres"
+        ],
+        [
+          "Ctrl + Shift + →",
+          "Selecionar até o fim da próxima palavra"
+        ]
+      ]
+    },
+    {
+      "cat": "Microsoft Word",
+      "items": [
+        [
+          "Ctrl + N",
+          "Criar novo documento"
+        ],
+        [
+          "Ctrl + O",
+          "Abrir documento"
+        ],
+        [
+          "Ctrl + S",
+          "Salvar documento"
+        ],
+        [
+          "F12",
+          "Abrir Salvar como"
+        ],
+        [
+          "Ctrl + P",
+          "Imprimir"
+        ],
+        [
+          "Ctrl + B",
+          "Negrito"
+        ],
+        [
+          "Ctrl + I",
+          "Itálico"
+        ],
+        [
+          "Ctrl + U",
+          "Sublinhado"
+        ],
+        [
+          "Ctrl + E",
+          "Centralizar parágrafo"
+        ],
+        [
+          "Ctrl + L",
+          "Alinhar à esquerda"
+        ],
+        [
+          "Ctrl + R",
+          "Alinhar à direita"
+        ],
+        [
+          "Ctrl + J",
+          "Justificar parágrafo"
+        ],
+        [
+          "Ctrl + Enter",
+          "Inserir quebra de página"
+        ],
+        [
+          "Ctrl + K",
+          "Inserir hiperlink"
+        ],
+        [
+          "Ctrl + F",
+          "Localizar"
+        ],
+        [
+          "Ctrl + H",
+          "Substituir"
+        ],
+        [
+          "Ctrl + Shift + >",
+          "Aumentar tamanho da fonte"
+        ],
+        [
+          "Ctrl + Shift + <",
+          "Diminuir tamanho da fonte"
+        ],
+        [
+          "Ctrl + ]",
+          "Aumentar fonte em 1 ponto"
+        ],
+        [
+          "Ctrl + [",
+          "Diminuir fonte em 1 ponto"
+        ],
+        [
+          "Ctrl + 1",
+          "Espaçamento simples"
+        ],
+        [
+          "Ctrl + 2",
+          "Espaçamento duplo"
+        ],
+        [
+          "Ctrl + 5",
+          "Espaçamento de 1,5 linha"
+        ],
+        [
+          "Ctrl + Shift + C",
+          "Copiar formatação"
+        ],
+        [
+          "Ctrl + Shift + V",
+          "Colar formatação"
+        ],
+        [
+          "F7",
+          "Verificar ortografia e gramática"
+        ],
+        [
+          "Ctrl + Alt + 1",
+          "Aplicar estilo Título 1"
+        ],
+        [
+          "Ctrl + Alt + 2",
+          "Aplicar estilo Título 2"
+        ],
+        [
+          "Ctrl + Alt + 3",
+          "Aplicar estilo Título 3"
+        ]
+      ]
+    },
+    {
+      "cat": "Microsoft Excel",
+      "items": [
+        [
+          "F2",
+          "Editar célula ativa"
+        ],
+        [
+          "F4",
+          "Alternar referências absolutas/relativas ao editar fórmula"
+        ],
+        [
+          "F5",
+          "Abrir caixa Ir para"
+        ],
+        [
+          "F7",
+          "Verificar ortografia"
+        ],
+        [
+          "F11",
+          "Criar gráfico em uma folha de gráfico"
+        ],
+        [
+          "Ctrl + 1",
+          "Abrir Formatar Células"
+        ],
+        [
+          "Ctrl + ;",
+          "Inserir data atual"
+        ],
+        [
+          "Ctrl + Shift + ;",
+          "Inserir hora atual"
+        ],
+        [
+          "Ctrl + Espaço",
+          "Selecionar coluna inteira"
+        ],
+        [
+          "Shift + Espaço",
+          "Selecionar linha inteira"
+        ],
+        [
+          "Ctrl + +",
+          "Inserir células, linhas ou colunas"
+        ],
+        [
+          "Ctrl + -",
+          "Excluir células, linhas ou colunas"
+        ],
+        [
+          "Ctrl + Home",
+          "Ir para o início da planilha (A1)"
+        ],
+        [
+          "Ctrl + End",
+          "Ir para a última célula utilizada"
+        ],
+        [
+          "Ctrl + Setas",
+          "Ir ao limite da região de dados"
+        ],
+        [
+          "Ctrl + Page Up",
+          "Selecionar planilha anterior"
+        ],
+        [
+          "Ctrl + Page Down",
+          "Selecionar próxima planilha"
+        ],
+        [
+          "Alt + =",
+          "Inserir AutoSoma"
+        ],
+        [
+          "Ctrl + T",
+          "Criar tabela"
+        ],
+        [
+          "Ctrl + Shift + L",
+          "Ativar/desativar filtros"
+        ],
+        [
+          "Ctrl + D",
+          "Preencher para baixo"
+        ],
+        [
+          "Ctrl + R",
+          "Preencher para a direita"
+        ]
+      ]
+    },
+    {
+      "cat": "Microsoft PowerPoint",
+      "items": [
+        [
+          "Ctrl + M",
+          "Inserir novo slide"
+        ],
+        [
+          "Ctrl + D",
+          "Duplicar objeto ou slide selecionado, conforme contexto"
+        ],
+        [
+          "Ctrl + S",
+          "Salvar apresentação"
+        ],
+        [
+          "Ctrl + P",
+          "Imprimir"
+        ],
+        [
+          "F5",
+          "Iniciar apresentação do começo"
+        ],
+        [
+          "Shift + F5",
+          "Iniciar apresentação do slide atual"
+        ],
+        [
+          "Esc",
+          "Encerrar apresentação"
+        ],
+        [
+          "→ / Espaço",
+          "Avançar slide ou animação"
+        ],
+        [
+          "← / Backspace",
+          "Voltar slide ou animação"
+        ],
+        [
+          "Home",
+          "Ir ao primeiro slide"
+        ],
+        [
+          "End",
+          "Ir ao último slide"
+        ],
+        [
+          "B",
+          "Exibir tela preta durante apresentação"
+        ],
+        [
+          "W",
+          "Exibir tela branca durante apresentação"
+        ],
+        [
+          "Ctrl + G",
+          "Agrupar objetos selecionados"
+        ],
+        [
+          "Ctrl + Shift + G",
+          "Desagrupar objetos"
+        ],
+        [
+          "Ctrl + K",
+          "Inserir hiperlink"
+        ],
+        [
+          "F7",
+          "Verificar ortografia"
+        ]
+      ]
+    },
+    {
+      "cat": "LibreOffice geral",
+      "items": [
+        [
+          "Ctrl + N",
+          "Criar novo documento"
+        ],
+        [
+          "Ctrl + O",
+          "Abrir documento"
+        ],
+        [
+          "Ctrl + S",
+          "Salvar"
+        ],
+        [
+          "Ctrl + Shift + S",
+          "Salvar como"
+        ],
+        [
+          "Ctrl + P",
+          "Imprimir"
+        ],
+        [
+          "Ctrl + Q",
+          "Sair do LibreOffice"
+        ],
+        [
+          "Ctrl + W",
+          "Fechar documento"
+        ],
+        [
+          "Ctrl + C",
+          "Copiar"
+        ],
+        [
+          "Ctrl + X",
+          "Recortar"
+        ],
+        [
+          "Ctrl + V",
+          "Colar"
+        ],
+        [
+          "Ctrl + Shift + V",
+          "Colar especial"
+        ],
+        [
+          "Ctrl + A",
+          "Selecionar tudo"
+        ],
+        [
+          "Ctrl + Z",
+          "Desfazer"
+        ],
+        [
+          "Ctrl + Y",
+          "Refazer"
+        ],
+        [
+          "Ctrl + F",
+          "Localizar"
+        ],
+        [
+          "Ctrl + H",
+          "Localizar e substituir"
+        ],
+        [
+          "F1",
+          "Abrir ajuda"
+        ],
+        [
+          "F5",
+          "Abrir/fechar Navegador"
+        ],
+        [
+          "F6",
+          "Alternar entre áreas da interface"
+        ],
+        [
+          "Shift + F10",
+          "Abrir menu de contexto"
+        ],
+        [
+          "Ctrl + Shift + J",
+          "Alternar tela inteira"
+        ],
+        [
+          "Ctrl + M",
+          "Limpar formatação direta"
+        ]
+      ]
+    },
+    {
+      "cat": "LibreOffice Writer",
+      "items": [
+        [
+          "Ctrl + B",
+          "Negrito"
+        ],
+        [
+          "Ctrl + I",
+          "Itálico"
+        ],
+        [
+          "Ctrl + U",
+          "Sublinhado"
+        ],
+        [
+          "Ctrl + E",
+          "Centralizar"
+        ],
+        [
+          "Ctrl + L",
+          "Alinhar à esquerda"
+        ],
+        [
+          "Ctrl + R",
+          "Alinhar à direita"
+        ],
+        [
+          "Ctrl + J",
+          "Justificar"
+        ],
+        [
+          "Ctrl + Enter",
+          "Inserir quebra de página"
+        ],
+        [
+          "Ctrl + 1",
+          "Aplicar Título 1"
+        ],
+        [
+          "Ctrl + 2",
+          "Aplicar Título 2"
+        ],
+        [
+          "Ctrl + 3",
+          "Aplicar Título 3"
+        ],
+        [
+          "F7",
+          "Verificar ortografia"
+        ],
+        [
+          "Shift + F7",
+          "Dicionário de sinônimos"
+        ],
+        [
+          "F5",
+          "Abrir/fechar Navegador"
+        ],
+        [
+          "F11",
+          "Abrir painel de estilos"
+        ],
+        [
+          "F12",
+          "Ativar numeração"
+        ],
+        [
+          "Shift + F12",
+          "Ativar marcadores"
+        ],
+        [
+          "Ctrl + F12",
+          "Inserir ou editar tabela"
+        ],
+        [
+          "Ctrl + F10",
+          "Mostrar caracteres não imprimíveis"
+        ],
+        [
+          "Ctrl + Home",
+          "Ir ao início do documento"
+        ],
+        [
+          "Ctrl + End",
+          "Ir ao final do documento"
+        ],
+        [
+          "Ctrl + M",
+          "Limpar formatação direta"
+        ]
+      ]
+    },
+    {
+      "cat": "LibreOffice Calc",
+      "items": [
+        [
+          "F2",
+          "Editar célula ativa"
+        ],
+        [
+          "Ctrl + 1",
+          "Formatar células"
+        ],
+        [
+          "Ctrl + Home",
+          "Ir para A1"
+        ],
+        [
+          "Ctrl + End",
+          "Ir para última célula utilizada"
+        ],
+        [
+          "Ctrl + Espaço",
+          "Selecionar coluna"
+        ],
+        [
+          "Shift + Espaço",
+          "Selecionar linha"
+        ],
+        [
+          "Ctrl + Page Up",
+          "Planilha anterior"
+        ],
+        [
+          "Ctrl + Page Down",
+          "Próxima planilha"
+        ],
+        [
+          "Ctrl + Setas",
+          "Ir ao limite da região de dados"
+        ],
+        [
+          "Ctrl + D",
+          "Preencher para baixo"
+        ],
+        [
+          "Alt + Enter",
+          "Inserir quebra de linha na célula durante edição, conforme contexto"
+        ],
+        [
+          "Ctrl + ;",
+          "Inserir data atual"
+        ],
+        [
+          "Ctrl + Shift + ;",
+          "Inserir hora atual"
+        ],
+        [
+          "Ctrl + +",
+          "Inserir células"
+        ],
+        [
+          "Ctrl + -",
+          "Excluir células"
+        ]
+      ]
+    },
+    {
+      "cat": "LibreOffice Impress",
+      "items": [
+        [
+          "Ctrl + M",
+          "Inserir novo slide"
+        ],
+        [
+          "Ctrl + D",
+          "Duplicar objeto selecionado"
+        ],
+        [
+          "Ctrl + S",
+          "Salvar"
+        ],
+        [
+          "F5",
+          "Iniciar apresentação"
+        ],
+        [
+          "Esc",
+          "Encerrar apresentação"
+        ],
+        [
+          "→",
+          "Próximo slide"
+        ],
+        [
+          "←",
+          "Slide anterior"
+        ],
+        [
+          "Home",
+          "Primeiro slide"
+        ],
+        [
+          "End",
+          "Último slide"
+        ],
+        [
+          "Ctrl + G",
+          "Agrupar objetos"
+        ],
+        [
+          "Ctrl + Shift + G",
+          "Desagrupar objetos"
+        ],
+        [
+          "Ctrl + Z",
+          "Desfazer"
+        ],
+        [
+          "Ctrl + Y",
+          "Refazer"
+        ],
+        [
+          "F7",
+          "Verificar ortografia"
+        ]
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Qual atalho abre diretamente o Gerenciador de Tarefas?",
+      "o": [
+        "Ctrl + Alt + Delete",
+        "Ctrl + Shift + Esc",
+        "Alt + F4",
+        "Win + R"
+      ],
+      "a": 1,
+      "e": "Ctrl + Shift + Esc abre diretamente o Gerenciador de Tarefas."
+    },
+    {
+      "q": "Qual atalho bloqueia o computador no Windows?",
+      "o": [
+        "Win + D",
+        "Win + E",
+        "Win + L",
+        "Win + R"
+      ],
+      "a": 2,
+      "e": "Win + L bloqueia a sessão."
+    },
+    {
+      "q": "No Word, qual atalho justifica o parágrafo?",
+      "o": [
+        "Ctrl + E",
+        "Ctrl + J",
+        "Ctrl + R",
+        "Ctrl + L"
+      ],
+      "a": 1,
+      "e": "Ctrl + J aplica alinhamento justificado."
+    },
+    {
+      "q": "No Excel, qual tecla edita a célula ativa?",
+      "o": [
+        "F2",
+        "F5",
+        "F7",
+        "F12"
+      ],
+      "a": 0,
+      "e": "F2 inicia a edição da célula ativa."
+    },
+    {
+      "q": "No LibreOffice Writer, qual atalho limpa a formatação direta?",
+      "o": [
+        "Ctrl + B",
+        "Ctrl + M",
+        "Ctrl + U",
+        "Ctrl + H"
+      ],
+      "a": 1,
+      "e": "Ctrl + M limpa a formatação direta."
+    },
+    {
+      "q": "Qual atalho cria uma nova pasta no Explorador?",
+      "o": [
+        "Ctrl + N",
+        "Ctrl + Shift + N",
+        "Alt + N",
+        "Win + N"
+      ],
+      "a": 1,
+      "e": "Ctrl + Shift + N cria uma pasta."
+    },
+    {
+      "q": "No PowerPoint, qual tecla inicia a apresentação do começo?",
+      "o": [
+        "F2",
+        "F5",
+        "F7",
+        "F11"
+      ],
+      "a": 1,
+      "e": "F5 inicia a apresentação desde o primeiro slide."
+    },
+    {
+      "q": "Qual atalho abre a ferramenta Executar?",
+      "o": [
+        "Win + R",
+        "Win + E",
+        "Win + I",
+        "Win + X"
+      ],
+      "a": 0,
+      "e": "Win + R abre Executar."
+    }
+  ]
+}
