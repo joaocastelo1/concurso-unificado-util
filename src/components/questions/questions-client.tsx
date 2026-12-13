@@ -346,8 +346,8 @@ export function QuestionsClient() {
       <div ref={listTopRef} className="mt-6 scroll-mt-24">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-semibold text-slate-500">
-            Mostrando {visibleQuestions.length} de {filtered.length} questão
-            {filtered.length === 1 ? "" : "ões"}
+            Mostrando {visibleQuestions.length} de {filtered.length} quest
+            {filtered.length === 1 ? "ão" : "ões"}
           </p>
           <p className="text-xs font-semibold text-slate-400">
             Página {safePage} de {totalPages}
