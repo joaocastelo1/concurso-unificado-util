@@ -229,7 +229,7 @@ export function PerformanceDashboard() {
               </div>
             </dl>
           </div>
-          <ResetProgress />
+          <ResetProgress variant="light" />
         </div>
       </div>
 

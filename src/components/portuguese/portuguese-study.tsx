@@ -15,7 +15,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useMemo, useState } from "react";
-import { questions, type Question } from "@/data";
+import { questions, slugify, type Question } from "@/data";
 import {
   portugueseFlashcards,
   portugueseGroups,
@@ -48,6 +48,20 @@ function shuffle<T>(items: T[]) {
 const portugueseQuestions = questions.filter(
   (question) => question.subject === portugueseSubject,
 );
+
+const portugueseTopicGroups = portugueseGroups.map((group) => ({
+  ...group,
+  count: portugueseQuestions.filter(
+    (question) => slugify(question.topic) === group.slug,
+  ).length,
+}));
+
+function topicLabel(topic: string) {
+  const slug = slugify(topic);
+  return (
+    portugueseTopicGroups.find((group) => group.slug === slug)?.label ?? topic
+  );
+}
 
 export function PortugueseStudy() {
   const [tab, setTab] = useState<Tab>("flashcards");
@@ -403,18 +417,31 @@ type AnswerState = { selected: number | null; submitted: boolean };
 
 function PortugueseQuestions() {
   const { recordAttempt } = useProgress();
+  const [topic, setTopic] = useState("all");
   const [page, setPage] = useState(1);
   const [answers, setAnswers] = useState<Record<string, AnswerState>>({});
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(portugueseQuestions.length / PAGE_SIZE),
+  const filtered =
+    topic === "all"
+      ? portugueseQuestions
+      : portugueseQuestions.filter(
+          (question) => slugify(question.topic) === topic,
+        );
+
+  const activeGroup = portugueseTopicGroups.find(
+    (group) => group.slug === topic,
   );
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
-  const visible = portugueseQuestions.slice(
+  const visible = filtered.slice(
     (safePage - 1) * PAGE_SIZE,
     safePage * PAGE_SIZE,
   );
+
+  function openTopic(slug: string) {
+    setTopic(slug);
+    setPage(1);
+  }
 
   function select(question: Question, optionIndex: number) {
     setAnswers((previous) => ({
@@ -441,12 +468,60 @@ function PortugueseQuestions() {
     });
   }
 
+  if (topic === "all") {
+    return (
+      <div>
+        <h2 className="text-lg font-black text-ink">Questões por assunto</h2>
+        <p className="mt-1 text-xs text-slate-500">
+          Escolha um assunto para abrir a janela só dele.{" "}
+          {portugueseQuestions.length} questões de Língua Portuguesa no total.
+        </p>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {portugueseTopicGroups.map((group) => (
+            <button
+              key={group.slug}
+              type="button"
+              onClick={() => openTopic(group.slug)}
+              className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-white p-4 text-left shadow-[0_2px_18px_rgba(23,41,79,0.04)] transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_16px_40px_rgba(23,41,79,0.1)]"
+            >
+              <span className="flex items-center gap-3">
+                <span className="rounded-xl bg-brand-50 p-2.5 text-brand">
+                  <BookOpenCheck className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block text-sm font-bold text-ink">
+                    {group.label}
+                  </span>
+                  <span className="block text-[11px] font-semibold text-slate-500">
+                    {group.count} questões
+                  </span>
+                </span>
+              </span>
+              <ChevronRight className="h-4 w-4 shrink-0 text-brand transition group-hover:translate-x-1" />
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div>
-      <p className="text-xs font-semibold text-slate-500">
-        {portugueseQuestions.length} questões de Língua Portuguesa • página{" "}
-        {safePage} de {totalPages}
-      </p>
+    <div className="rounded-2xl border border-line bg-mist p-3 sm:p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => openTopic("all")}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-3 py-2 text-xs font-bold text-slate-600 transition hover:border-brand-200 hover:text-brand"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Todos os assuntos
+        </button>
+        <span className="text-xs font-semibold text-slate-500">
+          {activeGroup?.label} • {filtered.length} questões • página {safePage} de{" "}
+          {totalPages}
+        </span>
+      </div>
 
       <div className="mt-3 space-y-4">
         {visible.map((question) => {
@@ -466,7 +541,7 @@ function PortugueseQuestions() {
                   {question.subject}
                 </span>
                 <span className="rounded-full bg-mist px-2.5 py-1 text-[10px] font-bold text-slate-500">
-                  {question.topic}
+                  {topicLabel(question.topic)}
                 </span>
               </div>
               <h3 className="mt-3 text-sm font-bold leading-relaxed text-ink sm:text-base">

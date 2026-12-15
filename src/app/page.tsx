@@ -53,7 +53,7 @@ const modules = [
     icon: BookOpenCheck,
     title: "Banco de questões",
     description: `${totalQuestions} questões únicas de Técnico em Informática, com filtros, comentários e acompanhamento de acertos.`,
-    tag: "9 disciplinas",
+    tag: `${subjects.length} disciplinas`,
     color: "bg-emerald-50 text-emerald-700",
   },
   {
@@ -269,7 +269,7 @@ export default function Home() {
           {[
             { value: totalShortcuts, label: "atalhos organizados", icon: Sparkles },
             { value: totalQuestions, label: "questões comentadas", icon: BookOpenCheck },
-            { value: subjects.length, label: "disciplinas de TI", icon: Target },
+            { value: subjects.length, label: "disciplinas", icon: Target },
             { value: prayerCount, label: "orações de foco", icon: HandHeart },
           ].map((stat) => {
             const Icon = stat.icon;
