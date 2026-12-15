@@ -1,6 +1,7 @@
 import { HeartHandshake, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { ResetProgress } from "@/components/reset-progress";
 import { WhatsAppShare } from "@/components/whatsapp-share";
 
 const columns = [
@@ -11,6 +12,7 @@ const columns = [
       { href: "/atalhos?view=flashcards", label: "Flashcards" },
       { href: "/questoes", label: "Banco de questões" },
       { href: "/simulado", label: "Simulado" },
+      { href: "/desempenho", label: "Meu desempenho" },
     ],
   },
   {
@@ -76,11 +78,14 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Concurso TI PI. Feito para estudar com foco.</p>
-          <p className="text-slate-500">
-            João Castelo • Pedro II – PI • Conteúdo de revisão
-          </p>
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p>© 2026 Concurso TI PI. Feito para estudar com foco.</p>
+            <p className="text-slate-500">
+              João Castelo • Pedro II – PI • Conteúdo de revisão
+            </p>
+          </div>
+          <ResetProgress />
         </div>
       </div>
     </footer>

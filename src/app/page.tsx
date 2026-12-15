@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  BarChart3,
   BookOpenCheck,
   BrainCircuit,
   CheckCircle2,
@@ -53,6 +54,15 @@ const modules = [
       "Monte um simulado por disciplina, responda no ritmo da prova e confira o resultado comentado no final.",
     tag: "Treino de prova",
     color: "bg-violet-50 text-violet-700",
+  },
+  {
+    href: "/desempenho",
+    icon: BarChart3,
+    title: "Meu desempenho",
+    description:
+      "Acompanhe seu progresso: questões respondidas, taxa de acerto, atalhos estudados e flashcards dominados por disciplina.",
+    tag: "Painel do estudante",
+    color: "bg-rose-50 text-rose-700",
   },
   {
     href: "/oracoes",

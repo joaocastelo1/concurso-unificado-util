@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BarChart3,
   BookOpenCheck,
   BrainCircuit,
   Clapperboard,
@@ -26,6 +27,7 @@ const links = [
   { href: "/atalhos", label: "Atalhos", icon: Sparkles },
   { href: "/questoes", label: "Questões", icon: BookOpenCheck },
   { href: "/simulado", label: "Simulado", icon: Clapperboard },
+  { href: "/desempenho", label: "Desempenho", icon: BarChart3 },
   { href: "/oracoes", label: "Orações", icon: HandHeart },
   { href: "/jornada", label: "Jornada de fé", icon: GraduationCap },
 ];

@@ -63,6 +63,15 @@ export function SimuladoClient() {
     [subject],
   );
 
+  const quantityOptions = useMemo(() => {
+    const base = [10, 20, 30, 40, 50, 75, 100];
+    return base.filter((value) => value < pool.length);
+  }, [pool.length]);
+
+  const safeQuantity =
+    quantity === 0 || quantity >= pool.length ? 0 : quantity;
+  const questionsInRun = safeQuantity === 0 ? pool.length : safeQuantity;
+
   useEffect(() => {
     if (!run || finished) return;
 
@@ -75,10 +84,7 @@ export function SimuladoClient() {
 
   function start() {
     if (!pool.length) return;
-    const selectedQuestions = shuffle(pool).slice(
-      0,
-      Math.min(quantity, pool.length),
-    );
+    const selectedQuestions = shuffle(pool).slice(0, questionsInRun);
     const answers: Record<string, number | null> = {};
     for (const question of selectedQuestions) answers[question.id] = null;
 
@@ -166,22 +172,25 @@ export function SimuladoClient() {
                   Quantidade de questões
                 </span>
                 <select
-                  value={quantity}
+                  value={safeQuantity}
                   onChange={(event) => setQuantity(Number(event.target.value))}
                   className="mt-1.5 w-full rounded-xl border border-line bg-mist px-3 py-3 text-sm font-semibold text-slate-700 outline-none focus:border-brand-300 focus:bg-white focus:ring-4 focus:ring-brand-50"
                 >
-                  {[5, 10, 15, 20, 30].map((item) => (
+                  {quantityOptions.map((item) => (
                     <option key={item} value={item}>
                       {item} questões
                     </option>
                   ))}
+                  <option value={0}>Todas ({pool.length} questões)</option>
                 </select>
               </label>
             </div>
 
             <div className="mt-4 rounded-xl bg-brand-50 p-4 text-sm text-brand-dark">
               <p className="font-bold">
-                {pool.length} questões disponíveis nesta seleção.
+                Você vai responder {questionsInRun}{" "}
+                {questionsInRun === 1 ? "questão" : "questões"} de {pool.length}{" "}
+                disponíveis.
               </p>
               <p className="mt-1 text-xs leading-relaxed text-brand-dark/80">
                 O simulado usa uma seleção aleatória. Ao finalizar, você recebe
@@ -251,7 +260,7 @@ export function SimuladoClient() {
     const percent = Math.round((correctCount / run.questions.length) * 100);
 
     return (
-      <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <div className="rounded-2xl border border-line bg-white p-5 shadow-[0_2px_18px_rgba(23,41,79,0.04)] sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -380,7 +389,7 @@ export function SimuladoClient() {
   ).length;
 
   return (
-    <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white p-4">
         <div className="flex items-center gap-4">
           <span className="inline-flex items-center gap-1.5 rounded-lg bg-brand-50 px-3 py-2 font-mono text-sm font-bold text-brand-dark">

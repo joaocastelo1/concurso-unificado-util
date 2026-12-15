@@ -86,7 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col overflow-x-clip">
         <ProgressProvider>
           <a
             href="#conteudo"
@@ -95,7 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Pular para o conteúdo
           </a>
           <SiteHeader />
-          <main id="conteudo" className="flex-1">
+          <main id="conteudo" className="w-full flex-1">
             {children}
           </main>
           <SiteFooter />

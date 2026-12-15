@@ -94,7 +94,7 @@ export function PrayersClient() {
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <div className="grid gap-4 sm:grid-cols-3">
         {prayerOrder.map((key) => {
           const selected = active === key;
