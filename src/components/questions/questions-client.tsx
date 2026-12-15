@@ -15,12 +15,15 @@ import {
 import { useMemo, useRef, useState } from "react";
 import {
   levels,
+  questionMatchesArea,
   questionStats,
   questions,
-  subjects,
+  slugify,
+  studyAreas,
   totalQuestions,
   type Question,
 } from "@/data";
+import { portugueseGroupLabels } from "@/data/portugues";
 import { useProgress } from "@/lib/progress";
 import { ProgressBar, StatCard } from "@/components/ui";
 import { QuestionOptions } from "@/components/questions/question-options";
@@ -40,6 +43,10 @@ function normalize(value: string) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
+}
+
+function topicLabel(topic: string) {
+  return portugueseGroupLabels[slugify(topic)] ?? topic;
 }
 
 function pageList(current: number, total: number) {
@@ -94,9 +101,13 @@ export function QuestionsClient() {
 
   const filtered = useMemo(() => {
     const normalizedQuery = normalize(query.trim());
+    const area =
+      subject === "all"
+        ? null
+        : (studyAreas.find((item) => item.key === subject) ?? null);
 
     return questions.filter((question) => {
-      if (subject !== "all" && question.subject !== subject) return false;
+      if (area && !questionMatchesArea(question, area)) return false;
       if (level !== "all" && question.level !== level) return false;
 
       const isConcept = question.id.startsWith("conceito-");
@@ -223,8 +234,8 @@ export function QuestionsClient() {
         <p className="leading-relaxed">
           <b>Banco único e sem repetições:</b> são {totalQuestions} questões
           diferentes, com resposta correta exclusiva cada uma. O conteúdo cobre
-          conceitos e atalhos de TI alinhados ao edital da COPESE e é material
-          autoral de revisão, não questões oficiais.
+          conceitos de TI, atalhos e Língua Portuguesa alinhados ao edital da
+          COPESE e é material autoral de revisão, não questões oficiais.
         </p>
       </div>
 
@@ -273,13 +284,13 @@ export function QuestionsClient() {
             onChange={(event) =>
               changeFilter(() => setSubject(event.target.value))
             }
-            aria-label="Disciplina"
+            aria-label="Disciplina ou assunto"
             className="rounded-xl border border-line bg-mist px-3 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:border-brand-300 focus:bg-white focus:ring-4 focus:ring-brand-50"
           >
-            <option value="all">Todas as disciplinas</option>
-            {subjects.map((item) => (
-              <option key={item} value={item}>
-                {item}
+            <option value="all">Todas as disciplinas e assuntos</option>
+            {studyAreas.map((item) => (
+              <option key={item.key} value={item.key}>
+                {item.label}
               </option>
             ))}
           </select>
@@ -378,7 +389,7 @@ export function QuestionsClient() {
                       {question.subject}
                     </span>
                     <span className="rounded-full bg-mist px-2.5 py-1 text-[10px] font-bold text-slate-500">
-                      {question.topic}
+                      {topicLabel(question.topic)}
                     </span>
                     <span
                       className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${

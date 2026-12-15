@@ -13,7 +13,13 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
-import { questions, subjects, totalQuestions, totalShortcuts } from "@/data";
+import {
+  questionMatchesArea,
+  questions,
+  studyAreas,
+  totalQuestions,
+  totalShortcuts,
+} from "@/data";
 import { portugueseFlashcards } from "@/data/portugues";
 import { useProgress } from "@/lib/progress";
 import { ProgressBar, StatCard } from "@/components/ui";
@@ -39,29 +45,33 @@ export function PerformanceDashboard() {
       (status) => status === "review",
     ).length;
 
-    const bySubject = subjects.map((subject) => {
-      const total = questions.filter(
-        (question) => question.subject === subject,
-      ).length;
-      const subjectAttempts = attempts.filter(
-        (attempt) => attempt.subject === subject,
+    const byArea = studyAreas.map((area) => {
+      const areaQuestions = questions.filter((question) =>
+        questionMatchesArea(question, area),
+      );
+      const areaIds = new Set(areaQuestions.map((question) => question.id));
+      const areaAttempts = attempts.filter((attempt) =>
+        areaIds.has(attempt.questionId),
       );
       const answered = new Set(
-        subjectAttempts.map((attempt) => attempt.questionId),
+        areaAttempts.map((attempt) => attempt.questionId),
       ).size;
-      const subjectCorrect = subjectAttempts.filter(
+      const areaCorrect = areaAttempts.filter(
         (attempt) => attempt.correct,
       ).length;
 
       return {
-        subject,
-        total,
+        key: area.key,
+        label: area.label,
+        total: areaQuestions.length,
         answered,
-        attempts: subjectAttempts.length,
-        accuracy: subjectAttempts.length
-          ? Math.round((subjectCorrect / subjectAttempts.length) * 100)
+        attempts: areaAttempts.length,
+        accuracy: areaAttempts.length
+          ? Math.round((areaCorrect / areaAttempts.length) * 100)
           : 0,
-        coverage: total ? Math.round((answered / total) * 100) : 0,
+        coverage: areaQuestions.length
+          ? Math.round((answered / areaQuestions.length) * 100)
+          : 0,
       };
     });
 
@@ -76,7 +86,7 @@ export function PerformanceDashboard() {
       wrong: attempts.length - correct,
       accuracy,
       reviewCount,
-      bySubject,
+      byArea,
       recent,
     };
   }, [attempts, cards]);
@@ -234,20 +244,22 @@ export function PerformanceDashboard() {
       </div>
 
       <div className="mt-6 rounded-2xl border border-line bg-white p-5 shadow-[0_2px_18px_rgba(23,41,79,0.04)] sm:p-6">
-        <h2 className="text-sm font-bold text-ink">Desempenho por disciplina</h2>
+        <h2 className="text-sm font-bold text-ink">
+          Desempenho por disciplina e assunto
+        </h2>
         <p className="mt-1 text-xs text-slate-500">
           Acompanhe quantas questões você já respondeu e sua taxa de acerto em
-          cada matéria.
+          cada disciplina e em cada assunto de Português.
         </p>
 
         <div className="mt-5 space-y-4">
-          {data.bySubject.map((item) => (
+          {data.byArea.map((item) => (
             <div
-              key={item.subject}
+              key={item.key}
               className="rounded-xl border border-line bg-mist/60 p-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-sm font-bold text-ink">{item.subject}</p>
+                <p className="text-sm font-bold text-ink">{item.label}</p>
                 <span
                   className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
                     item.attempts === 0

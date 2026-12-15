@@ -5,6 +5,7 @@ import {
   generatedQuestions,
   generatedQuestionStats,
 } from "./generate-questions";
+import { portugueseGroups, portugueseSubject } from "./portugues";
 import type { Question } from "./types";
 
 export type {
@@ -99,3 +100,32 @@ export const prayers = prayersJson as Record<PrayerKey, Prayer>;
 export const prayerOrder: PrayerKey[] = ["procrastinacao", "concurso", "curta"];
 
 export const levels = ["Fácil", "Médio", "Difícil"] as const;
+
+export type StudyArea = {
+  key: string;
+  label: string;
+  subject: string;
+  topicSlug?: string;
+};
+
+export const studyAreas: StudyArea[] = [
+  ...subjects
+    .filter((subject) => subject !== portugueseSubject)
+    .map((subject) => ({
+      key: subject,
+      label: subject,
+      subject,
+    })),
+  ...portugueseGroups.map((group) => ({
+    key: `portugues:${group.slug}`,
+    label: `Português • ${group.label}`,
+    subject: portugueseSubject,
+    topicSlug: group.slug,
+  })),
+];
+
+export function questionMatchesArea(question: Question, area: StudyArea) {
+  if (question.subject !== area.subject) return false;
+  if (area.topicSlug && slugify(question.topic) !== area.topicSlug) return false;
+  return true;
+}

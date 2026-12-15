@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui";
 import { QuestionsClient } from "@/components/questions/questions-client";
-import { subjects, totalQuestions } from "@/data";
+import { studyAreas, totalQuestions } from "@/data";
 
 export const metadata: Metadata = {
   title: "Banco de Questões",
@@ -14,7 +14,7 @@ export default function QuestoesPage() {
       <PageHeader
         badge="Banco de questões"
         title="Pratique com questões comentadas"
-        description={`${totalQuestions} questões autorais em ${subjects.length} disciplinas. Filtre o que quer revisar, responda e leia o comentário para transformar cada erro em aprendizado.`}
+        description={`${totalQuestions} questões autorais em ${studyAreas.length} disciplinas e assuntos. Filtre o que quer revisar, responda e leia o comentário para transformar cada erro em aprendizado.`}
       />
       <QuestionsClient />
     </div>

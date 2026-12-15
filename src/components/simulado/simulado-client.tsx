@@ -16,7 +16,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { questions, subjects, type Question } from "@/data";
+import { questionMatchesArea, questions, studyAreas, type Question } from "@/data";
 import { useProgress } from "@/lib/progress";
 import { ProgressBar, StatCard } from "@/components/ui";
 import { QuestionOptions } from "@/components/questions/question-options";
@@ -55,12 +55,17 @@ export function SimuladoClient() {
   const [finished, setFinished] = useState(false);
   const [elapsed, setElapsed] = useState(0);
 
+  const selectedArea =
+    subject === "all"
+      ? null
+      : (studyAreas.find((item) => item.key === subject) ?? null);
+
   const pool = useMemo(
     () =>
-      subject === "all"
-        ? questions
-        : questions.filter((question) => question.subject === subject),
-    [subject],
+      selectedArea
+        ? questions.filter((question) => questionMatchesArea(question, selectedArea))
+        : questions,
+    [selectedArea],
   );
 
   const quantityOptions = useMemo(() => {
@@ -151,17 +156,17 @@ export function SimuladoClient() {
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
-                  Disciplina
+                  Disciplina ou assunto
                 </span>
                 <select
                   value={subject}
                   onChange={(event) => setSubject(event.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-line bg-mist px-3 py-3 text-sm font-semibold text-slate-700 outline-none focus:border-brand-300 focus:bg-white focus:ring-4 focus:ring-brand-50"
                 >
-                  <option value="all">Todas as disciplinas</option>
-                  {subjects.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
+                  <option value="all">Todas as disciplinas e assuntos</option>
+                  {studyAreas.map((item) => (
+                    <option key={item.key} value={item.key}>
+                      {item.label}
                     </option>
                   ))}
                 </select>
@@ -213,7 +218,7 @@ export function SimuladoClient() {
               icon={Target}
               value={pool.length}
               label="questões disponíveis"
-              hint={subject === "all" ? "em todas as disciplinas" : subject}
+              hint={selectedArea ? selectedArea.label : "em todas as disciplinas"}
             />
             <StatCard
               icon={Timer}

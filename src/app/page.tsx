@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { WhatsAppShare } from "@/components/whatsapp-share";
-import { prayers, subjects, totalQuestions, totalShortcuts } from "@/data";
+import { prayers, studyAreas, subjects, totalQuestions, totalShortcuts } from "@/data";
 
 const modules = [
   {
@@ -53,7 +53,7 @@ const modules = [
     icon: BookOpenCheck,
     title: "Banco de questões",
     description: `${totalQuestions} questões únicas de Técnico em Informática, com filtros, comentários e acompanhamento de acertos.`,
-    tag: `${subjects.length} disciplinas`,
+    tag: `${studyAreas.length} disciplinas e assuntos`,
     color: "bg-emerald-50 text-emerald-700",
   },
   {
