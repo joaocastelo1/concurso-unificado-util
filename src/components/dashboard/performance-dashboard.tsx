@@ -4,13 +4,17 @@ import {
   BarChart3,
   BookOpenCheck,
   CheckCircle2,
+  Clapperboard,
+  Languages,
   Layers3,
   Target,
   Trophy,
   XCircle,
 } from "lucide-react";
+import Link from "next/link";
 import { useMemo } from "react";
 import { questions, subjects, totalQuestions, totalShortcuts } from "@/data";
+import { portugueseFlashcards } from "@/data/portugues";
 import { useProgress } from "@/lib/progress";
 import { ProgressBar, StatCard } from "@/components/ui";
 import { ResetProgress } from "@/components/reset-progress";
@@ -77,14 +81,15 @@ export function PerformanceDashboard() {
     };
   }, [attempts, cards]);
 
+  const totalFlashcards = totalShortcuts + portugueseFlashcards.length;
   const questionCoverage = totalQuestions
     ? Math.round((data.answeredUnique / totalQuestions) * 100)
     : 0;
   const shortcutCoverage = totalShortcuts
     ? Math.round((studiedCount / totalShortcuts) * 100)
     : 0;
-  const flashcardMastery = totalShortcuts
-    ? Math.round((knownCount / totalShortcuts) * 100)
+  const flashcardMastery = totalFlashcards
+    ? Math.round((knownCount / totalFlashcards) * 100)
     : 0;
 
   const progressItems = [
@@ -103,14 +108,45 @@ export function PerformanceDashboard() {
     {
       label: "Flashcards dominados",
       value: flashcardMastery,
-      detail: `${knownCount} de ${totalShortcuts} cartões`,
+      detail: `${knownCount} de ${totalFlashcards} cartões`,
       tone: "gold" as const,
     },
   ];
 
+  const quickActions = [
+    { href: "/portugues", label: "Português", icon: Languages },
+    { href: "/atalhos", label: "Atalhos", icon: Layers3 },
+    { href: "/questoes", label: "Questões", icon: BookOpenCheck },
+    { href: "/simulado", label: "Simulado", icon: Clapperboard },
+  ];
+
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-sm font-bold text-ink">Continuar estudando</p>
+          <p className="text-xs text-slate-500">
+            Escolha um módulo e siga de onde parou.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {quickActions.map((action) => {
+            const Icon = action.icon;
+            return (
+              <Link
+                key={action.href}
+                href={action.href}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-mist px-3 py-2 text-xs font-bold text-slate-600 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand"
+              >
+                <Icon className="h-3.5 w-3.5" />
+                {action.label}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard
           icon={BookOpenCheck}
           value={data.answeredUnique}

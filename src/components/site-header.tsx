@@ -5,9 +5,9 @@ import {
   BookOpenCheck,
   BrainCircuit,
   Clapperboard,
-  GraduationCap,
   HandHeart,
   Home,
+  Languages,
   Menu,
   Sparkles,
   X,
@@ -24,12 +24,12 @@ import { useProgress } from "@/lib/progress";
 
 const links = [
   { href: "/", label: "Início", icon: Home },
+  { href: "/portugues", label: "Português", icon: Languages },
   { href: "/atalhos", label: "Atalhos", icon: Sparkles },
   { href: "/questoes", label: "Questões", icon: BookOpenCheck },
   { href: "/simulado", label: "Simulado", icon: Clapperboard },
   { href: "/desempenho", label: "Desempenho", icon: BarChart3 },
   { href: "/oracoes", label: "Orações", icon: HandHeart },
-  { href: "/jornada", label: "Jornada de fé", icon: GraduationCap },
 ];
 
 function SyncBadge() {
@@ -62,7 +62,7 @@ function SyncBadge() {
 
   return (
     <span
-      className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold lg:inline-flex ${config.className}`}
+      className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold 2xl:inline-flex ${config.className}`}
       title={
         syncState === "online"
           ? "Seu progresso está sincronizado com o Supabase"

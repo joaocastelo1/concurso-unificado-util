@@ -1,0 +1,127 @@
+import type { SubjectConcepts } from "../types";
+
+export const portuguesConcepts: SubjectConcepts = {
+  subject: "Língua Portuguesa",
+  concepts: [
+    // 1. Leitura, compreensão e interpretação de textos
+    { name: "Interpretação de texto", description: "compreensão do sentido global do texto, relacionando informações, contexto e intenções do autor", group: "interpretacao" },
+    { name: "Compreensão de texto", description: "apreensão das informações explícitas e do sentido literal apresentado no texto", group: "interpretacao" },
+    { name: "Tema central", description: "assunto principal sobre o qual o texto se desenvolve do início ao fim", group: "interpretacao" },
+    { name: "Ideia principal", description: "informação mais importante que sustenta o sentido global de um parágrafo ou do texto", group: "interpretacao" },
+    { name: "Ideias secundárias", description: "informações que complementam, exemplificam ou detalham a ideia principal", group: "interpretacao" },
+    { name: "Finalidade comunicativa", description: "objetivo ou intenção que o texto pretende cumprir diante do leitor", group: "interpretacao" },
+    { name: "Informação explícita", description: "informação apresentada de forma direta e clara na superfície do texto", group: "interpretacao" },
+    { name: "Informação implícita", description: "informação que não está declarada literalmente e precisa ser deduzida pelo leitor", group: "interpretacao" },
+    { name: "Inferência", description: "conclusão obtida a partir de pistas e informações presentes no texto", group: "interpretacao" },
+    { name: "Pressuposto", description: "informação admitida como verdadeira pela própria construção do enunciado", group: "interpretacao" },
+    { name: "Subentendido", description: "sentido sugerido pelo enunciado, que depende do contexto e da intenção do falante", group: "interpretacao" },
+    { name: "Texto verbal e não verbal", description: "texto que combina palavras com elementos visuais, como imagens, gráficos e símbolos", group: "interpretacao" },
+    { name: "Efeitos de sentido", description: "impressões e significados produzidos no leitor pelos recursos empregados no texto", group: "interpretacao" },
+    { name: "Sentido de palavra no contexto", description: "significado que a palavra assume de acordo com o uso e a situação em que aparece", group: "interpretacao" },
+    { name: "Leitor crítico", description: "leitor que relaciona o texto com seus conhecimentos e identifica intenções e posicionamentos", group: "interpretacao" },
+
+    // 2. Gêneros e organização textual
+    { name: "Gênero textual", description: "forma de organização do discurso ligada a situações comunicativas e a funções sociais", group: "generos" },
+    { name: "Narração", description: "tipo textual que conta fatos em sequência temporal, com personagens e ações", group: "generos" },
+    { name: "Descrição", description: "tipo textual que apresenta características de seres, objetos, lugares ou cenas", group: "generos" },
+    { name: "Dissertação", description: "tipo textual que expõe e defende ideias por meio de argumentos", group: "generos" },
+    { name: "Exposição", description: "tipo textual que apresenta e explica informações de forma objetiva", group: "generos" },
+    { name: "Injunção", description: "tipo textual que orienta ou instrui o leitor a realizar determinadas ações", group: "generos" },
+    { name: "Coerência textual", description: "relação lógica e harmônica entre as ideias e as partes do texto", group: "generos" },
+    { name: "Progressão temática", description: "desenvolvimento contínuo do tema com acréscimo de informações novas", group: "generos" },
+    { name: "Parágrafo", description: "unidade do texto que agrupa ideias em torno de um tópico e de uma ideia-núcleo", group: "generos" },
+    { name: "Introdução", description: "parte inicial do texto que apresenta o tema e a direção do raciocínio", group: "generos" },
+    { name: "Desenvolvimento", description: "parte do texto que explica, exemplifica e sustenta as ideias apresentadas", group: "generos" },
+    { name: "Conclusão", description: "parte final que retoma e arremata o que foi exposto ao longo do texto", group: "generos" },
+    { name: "Sequência lógica", description: "ordem coerente em que as ideias se encadeiam no texto", group: "generos" },
+
+    // 3. Coesão e relações de sentido
+    { name: "Coesão textual", description: "conexão formal entre palavras, orações e parágrafos por meio de recursos linguísticos", group: "coesao" },
+    { name: "Coesão referencial", description: "retomada ou antecipação de elementos do texto por pronomes, sinônimos e substituições", group: "coesao" },
+    { name: "Coesão sequencial", description: "ligação entre partes do texto que garante a continuidade e a progressão das ideias", group: "coesao" },
+    { name: "Referenciação", description: "processo de retomar ou apresentar referentes ao longo do texto", group: "coesao" },
+    { name: "Anáfora", description: "retomada de um termo já mencionado anteriormente no texto", group: "coesao" },
+    { name: "Catáfora", description: "antecipação de um termo que será mencionado adiante no texto", group: "coesao" },
+    { name: "Conectivo", description: "palavra ou expressão que liga partes do texto e estabelece relações de sentido", group: "coesao" },
+    { name: "Conjunção coordenativa", description: "conjunção que liga orações independentes entre si", group: "coesao" },
+    { name: "Conjunção subordinativa", description: "conjunção que liga uma oração dependente à oração principal", group: "coesao" },
+    { name: "Operador argumentativo", description: "elemento linguístico que orienta a argumentação e reforça um ponto de vista", group: "coesao" },
+    { name: "Sinonímia", description: "relação de sentido entre palavras de significado semelhante", group: "coesao" },
+    { name: "Antonímia", description: "relação de sentido entre palavras de significado oposto", group: "coesao" },
+    { name: "Polissemia", description: "propriedade de uma palavra que possui mais de um significado", group: "coesao" },
+    { name: "Sentido figurado", description: "uso da palavra fora do seu sentido literal, por comparação ou associação", group: "coesao" },
+
+    // 4. Recursos linguísticos na construção dos sentidos
+    { name: "Substantivo", description: "classe de palavras que nomeia seres, objetos, lugares, sentimentos e ideias", group: "recursos" },
+    { name: "Adjetivo", description: "classe de palavras que caracteriza o substantivo, atribuindo-lhe qualidades", group: "recursos" },
+    { name: "Artigo", description: "classe de palavras que determina o substantivo, definindo-o ou indefinindo-o", group: "recursos" },
+    { name: "Numeral", description: "classe de palavras que indica quantidade, ordem, multiplicação ou fração", group: "recursos" },
+    { name: "Pronome", description: "classe de palavras que substitui ou acompanha o substantivo", group: "recursos" },
+    { name: "Verbo", description: "classe de palavras que expressa ação, estado ou fenômeno", group: "recursos" },
+    { name: "Advérbio", description: "classe de palavras que modifica verbo, adjetivo ou outro advérbio", group: "recursos" },
+    { name: "Preposição", description: "classe de palavras que liga termos e estabelece relações de dependência", group: "recursos" },
+    { name: "Interjeição", description: "palavra que expressa emoção, reação ou chamamento do falante", group: "recursos" },
+    { name: "Tempo verbal", description: "forma do verbo que situa a ação no presente, no passado ou no futuro", group: "recursos" },
+    { name: "Modo verbal", description: "forma do verbo que expressa a atitude do falante: indicativo, subjuntivo ou imperativo", group: "recursos" },
+    { name: "Valor semântico", description: "sentido que uma palavra ou expressão assume no contexto em que é usada", group: "recursos" },
+    { name: "Emprego dos pronomes", description: "uso dos pronomes como elementos de referência e retomada no texto", group: "recursos" },
+
+    // 5. Variação e adequação linguística
+    { name: "Variação linguística", description: "conjunto de diferenças de uso da língua conforme contexto, região, grupo e época", group: "variacao" },
+    { name: "Variação regional", description: "diferenças linguísticas ligadas à origem geográfica dos falantes", group: "variacao" },
+    { name: "Variação social", description: "diferenças de uso da língua relacionadas a grupos sociais e níveis de escolaridade", group: "variacao" },
+    { name: "Variação histórica", description: "mudanças que a língua sofre ao longo do tempo", group: "variacao" },
+    { name: "Variação situacional", description: "adequação da linguagem ao contexto e ao grau de formalidade da situação", group: "variacao" },
+    { name: "Linguagem formal", description: "uso da língua conforme a norma-padrão, em situações que exigem maior formalidade", group: "variacao" },
+    { name: "Linguagem informal", description: "uso espontâneo da língua, comum em situações cotidianas e descontraídas", group: "variacao" },
+    { name: "Norma-padrão", description: "conjunto de regras e usos considerados de prestígio pela tradição gramatical", group: "variacao" },
+    { name: "Preconceito linguístico", description: "desvalorização de variedades da língua faladas por determinados grupos", group: "variacao" },
+    { name: "Oralidade", description: "uso da língua na fala, marcado pela interação imediata e por recursos próprios", group: "variacao" },
+    { name: "Escrita", description: "uso da língua em textos escritos, com planejamento e convenções próprias", group: "variacao" },
+    { name: "Adequação linguística", description: "escolha da variedade e do registro adequados à situação comunicativa", group: "variacao" },
+
+    // 6. Reescrita e convenções da escrita
+    { name: "Reescrita", description: "reformulação de um texto com mudanças de forma que preservem o sentido original", group: "reescrita" },
+    { name: "Paráfrase", description: "reformulação de um texto com outras palavras, mantendo o mesmo sentido", group: "reescrita" },
+    { name: "Equivalência de estruturas", description: "substituição de uma construção por outra de sentido equivalente", group: "reescrita" },
+    { name: "Manutenção do sentido", description: "princípio de que a reescrita deve conservar a informação original do texto", group: "reescrita" },
+    { name: "Correção gramatical", description: "adequação do texto às regras da norma-padrão da língua", group: "reescrita" },
+
+    // 7. Ortografia e acentuação
+    { name: "Ortografia", description: "conjunto de regras que define a escrita correta das palavras", group: "ortografia" },
+    { name: "Uso dos porquês", description: "emprego das formas porque, por que, porquê e por quê conforme a função na frase", group: "ortografia" },
+    { name: "Acentuação gráfica", description: "aplicação de acentos às palavras conforme as regras de tonicidade", group: "ortografia" },
+    { name: "Oxítona", description: "palavra cuja sílaba tônica é a última", group: "ortografia" },
+    { name: "Paroxítona", description: "palavra cuja sílaba tônica é a penúltima", group: "ortografia" },
+    { name: "Proparoxítona", description: "palavra cuja sílaba tônica é a antepenúltima", group: "ortografia" },
+    { name: "Novo Acordo Ortográfico", description: "reforma ortográfica que unificou regras de escrita da língua portuguesa", group: "ortografia" },
+    { name: "Hífen", description: "sinal que une elementos de palavras compostas e liga pronomes a verbos", group: "ortografia" },
+
+    // 8. Pontuação
+    { name: "Vírgula", description: "sinal que separa termos e orações, marcando pausas e relações sintáticas", group: "pontuacao" },
+    { name: "Ponto e vírgula", description: "sinal que separa itens de uma enumeração ou orações de sentido próximo", group: "pontuacao" },
+    { name: "Dois-pontos", description: "sinal que introduz explicação, enumeração ou fala no texto", group: "pontuacao" },
+    { name: "Ponto-final", description: "sinal que encerra o período ou uma ideia completa", group: "pontuacao" },
+    { name: "Travessão", description: "sinal que indica a fala do personagem ou destaca um trecho do texto", group: "pontuacao" },
+    { name: "Parênteses", description: "sinal que isola informações acessórias ou explicativas no texto", group: "pontuacao" },
+    { name: "Aspas", description: "sinal que destaca citações, palavras ou expressões no texto", group: "pontuacao" },
+    { name: "Ponto de interrogação", description: "sinal que marca uma pergunta direta", group: "pontuacao" },
+    { name: "Ponto de exclamação", description: "sinal que expressa emoção, surpresa ou ênfase", group: "pontuacao" },
+
+    // 9. Concordância
+    { name: "Concordância verbal", description: "harmonia entre o verbo e o sujeito em número e pessoa", group: "concordancia" },
+    { name: "Concordância nominal", description: "harmonia entre o substantivo e os termos que o determinam em gênero e número", group: "concordancia" },
+    { name: "Sujeito composto", description: "sujeito formado por mais de um núcleo, o que influencia a concordância verbal", group: "concordancia" },
+    { name: "Sujeito coletivo", description: "sujeito cujo núcleo é um coletivo, podendo admitir concordância no singular ou no plural", group: "concordancia" },
+    { name: "Casos especiais de concordância", description: "situações que fogem à regra geral de concordância verbal ou nominal", group: "concordancia" },
+
+    // 10. Crase e regência
+    { name: "Crase", description: "fusão da preposição a com o artigo a, marcada pelo acento grave", group: "crase" },
+    { name: "Acento grave", description: "sinal gráfico que indica a ocorrência da crase", group: "crase" },
+    { name: "Crase obrigatória", description: "emprego obrigatório do acento grave em determinadas construções", group: "crase" },
+    { name: "Crase proibida", description: "situações em que não ocorre crase, como antes de verbo ou de palavra masculina", group: "crase" },
+    { name: "Regência verbal", description: "relação de dependência entre o verbo e seus complementos", group: "crase" },
+    { name: "Regência nominal", description: "relação de dependência entre o nome e seus complementos", group: "crase" },
+    { name: "Relação entre regência e crase", description: "influência da regência dos verbos e nomes no uso da crase", group: "crase" },
+  ],
+};

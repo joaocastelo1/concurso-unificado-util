@@ -8,8 +8,10 @@ import { segurancaConcepts } from "./seguranca";
 import { bancoProgramacaoConcepts } from "./banco-programacao";
 import { iaConcepts } from "./ia";
 import { suporteConcepts } from "./suporte";
+import { portuguesConcepts } from "./portugues";
 
 export const conceptSubjects: SubjectConcepts[] = [
+  portuguesConcepts,
   hardwareConcepts,
   sistemasConcepts,
   redesConcepts,

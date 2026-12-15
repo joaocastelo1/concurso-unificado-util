@@ -8,6 +8,7 @@ const columns = [
   {
     title: "Estudar",
     links: [
+      { href: "/portugues", label: "Língua Portuguesa" },
       { href: "/atalhos", label: "Guia de atalhos" },
       { href: "/atalhos?view=flashcards", label: "Flashcards" },
       { href: "/questoes", label: "Banco de questões" },

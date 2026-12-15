@@ -8,6 +8,7 @@ import {
   Cloud,
   GraduationCap,
   HandHeart,
+  Languages,
   Layers3,
   Sparkles,
   Star,
@@ -20,6 +21,15 @@ import { WhatsAppShare } from "@/components/whatsapp-share";
 import { prayers, subjects, totalQuestions, totalShortcuts } from "@/data";
 
 const modules = [
+  {
+    href: "/portugues",
+    icon: Languages,
+    title: "Língua Portuguesa",
+    description:
+      "Questões, flashcards e quiz de interpretação, coesão, gramática, pontuação, concordância e crase para a prova da COPESE.",
+    tag: "Leitura • Gramática",
+    color: "bg-rose-50 text-rose-700",
+  },
   {
     href: "/atalhos",
     icon: Sparkles,
@@ -151,6 +161,13 @@ export default function Home() {
               >
                 <BrainCircuit className="h-4 w-4 text-gold" />
                 Fazer um simulado
+              </Link>
+              <Link
+                href="/desempenho"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
+              >
+                <BarChart3 className="h-4 w-4 text-emerald-300" />
+                Meu painel
               </Link>
               <WhatsAppShare className="sm:ml-1" />
             </div>
