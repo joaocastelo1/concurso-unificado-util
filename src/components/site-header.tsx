@@ -5,9 +5,11 @@ import {
   BookOpenCheck,
   BrainCircuit,
   Clapperboard,
+  Compass,
   HandHeart,
   Home,
   Languages,
+  Layers3,
   Menu,
   Sparkles,
   X,
@@ -26,7 +28,9 @@ const links = [
   { href: "/", label: "Início", icon: Home },
   { href: "/portugues", label: "Português", icon: Languages },
   { href: "/atalhos", label: "Atalhos", icon: Sparkles },
+  { href: "/flashcards", label: "Flashcards", icon: Layers3 },
   { href: "/questoes", label: "Questões", icon: BookOpenCheck },
+  { href: "/banca", label: "Banca", icon: Compass },
   { href: "/simulado", label: "Simulado", icon: Clapperboard },
   { href: "/desempenho", label: "Desempenho", icon: BarChart3 },
   { href: "/oracoes", label: "Orações", icon: HandHeart },
@@ -92,7 +96,7 @@ export function SiteHeader() {
           <Logo compact />
         </Link>
 
-        <nav className="hidden items-center gap-1 xl:flex" aria-label="Navegação principal">
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Navegação principal">
           {links.map((link) => {
             const Icon = link.icon;
             const active = isActive(link.href);
@@ -100,7 +104,7 @@ export function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-semibold transition ${
+                className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-semibold transition ${
                   active
                     ? "bg-brand text-white shadow-sm"
                     : "text-slate-600 hover:bg-brand-50 hover:text-brand-dark"

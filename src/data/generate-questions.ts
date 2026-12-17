@@ -1,5 +1,6 @@
 import shortcutsJson from "./shortcuts.json";
 import { conceptSubjects } from "./concepts";
+import { copeseQuestions } from "./questoes-copese";
 import type {
   Concept,
   Question,
@@ -325,8 +326,24 @@ function dedupeQuestions(questions: Question[]) {
   return result;
 }
 
+const baseQuestions = dedupeQuestions([
+  ...buildConceptQuestions(),
+  ...buildShortcutQuestions(),
+]);
+
+const seenPrompts = new Set(
+  baseQuestions.map((question) => normalize(question.prompt)),
+);
+
+const curatedQuestions = copeseQuestions.filter((question) => {
+  const promptKey = normalize(question.prompt);
+  if (!promptKey || seenPrompts.has(promptKey)) return false;
+  seenPrompts.add(promptKey);
+  return true;
+});
+
 export const generatedQuestions = shuffleWithSeed(
-  dedupeQuestions([...buildConceptQuestions(), ...buildShortcutQuestions()]),
+  [...baseQuestions, ...curatedQuestions],
   20261212,
 );
 
@@ -343,5 +360,8 @@ export const generatedQuestionStats = {
   ).length,
   shortcuts: generatedQuestions.filter((question) =>
     question.id.startsWith("atalho-"),
+  ).length,
+  copese: generatedQuestions.filter((question) =>
+    question.id.startsWith("copese-"),
   ).length,
 };

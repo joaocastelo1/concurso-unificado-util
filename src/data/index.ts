@@ -16,6 +16,30 @@ export type {
   SubjectConcepts,
 } from "./types";
 
+export {
+  bancaContext,
+  bancaPatterns,
+  subjectMaps,
+  bizus,
+  strategyTips,
+  studyPlan,
+  preProvaChecklist,
+  totalBizus,
+} from "./banca";
+export type { BancaPattern, SubjectMap, Bizu } from "./banca";
+export {
+  copeseQuestions,
+  copeseSubjects,
+  COPESE_SOURCE,
+} from "./questoes-copese";
+export {
+  flashcardDecks,
+  allFlashcards,
+  totalFlashcards,
+  flashcardGroups,
+} from "./flashcards";
+export type { Flashcard, FlashcardDeck } from "./flashcards";
+
 export type ShortcutGroupData = {
   cat: string;
   items: [string, string][];

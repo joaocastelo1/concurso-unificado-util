@@ -9,9 +9,11 @@ Site de estudos para o **Concurso Unificado do Piauí — Técnico em Informáti
 ## O que tem no site
 
 - **Guia de atalhos** com 223 atalhos de Windows, Office e LibreOffice, busca, filtros e progresso.
-- **Flashcards** dos atalhos com virar cartão, embaralhar, marcar “Já sei” e “Revisar”.
+- **Mapa da Banca COPESE** com perfil da banca, 10 padrões de enunciado, mapa de peso e temas quentes por disciplina, 71 bizus, plano de prova de 7 dias, estratégias e checklist pré-prova.
+- **Flashcards unificados** com 755 cartões em 22 baralhos: conceitos das disciplinas de TI, Língua Portuguesa, 71 bizus COPESE e atalhos, com virar cartão, embaralhar, marcar “Já sei” e “Revisar”.
+- **Flashcards de atalhos** também na página do guia, com virar cartão, embaralhar, marcar “Já sei” e “Revisar”.
 - **Quiz rápido** de atalhos com comentários.
-- **Banco de 539 questões únicas** (360 conceitos + 179 atalhos), sem repetição de resposta correta, com filtros por disciplina, nível, situação e comentários.
+- **Banco de 657 questões únicas** (360 conceitos + 179 atalhos + 118 autorais no estilo COPESE), sem repetição de resposta correta, com filtros por disciplina, nível, situação e comentários.
 - **Simulado cronometrado** por disciplina, com resultado e revisão comentada.
 - **Orações diárias** com leitura, áudio, cópia e compartilhamento.
 - **Jornada de fé** com oração profética, palavra e declaração de fé para imprimir.
@@ -67,9 +69,9 @@ O arquivo [`src/app/opengraph-image.tsx`](./src/app/opengraph-image.tsx) gera a 
 
 ```txt
 src/
-  app/           páginas (início, atalhos, questões, simulado, orações, jornada)
+  app/           páginas (início, atalhos, flashcards, questões, banca, simulado, orações, jornada)
   components/    interface e módulos interativos
-  data/          conceitos, atalhos, orações e gerador do banco único de questões
+  data/          conceitos, atalhos, bizus, banco único de questões e flashcards
   lib/           Supabase e progresso do usuário
 supabase/
   schema.sql     tabelas, índices e políticas RLS

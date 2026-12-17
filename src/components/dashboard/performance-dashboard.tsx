@@ -5,6 +5,7 @@ import {
   BookOpenCheck,
   CheckCircle2,
   Clapperboard,
+  Compass,
   Languages,
   Layers3,
   Target,
@@ -17,10 +18,10 @@ import {
   questionMatchesArea,
   questions,
   studyAreas,
+  totalFlashcards,
   totalQuestions,
   totalShortcuts,
 } from "@/data";
-import { portugueseFlashcards } from "@/data/portugues";
 import { useProgress } from "@/lib/progress";
 import { ProgressBar, StatCard } from "@/components/ui";
 import { ResetProgress } from "@/components/reset-progress";
@@ -91,7 +92,6 @@ export function PerformanceDashboard() {
     };
   }, [attempts, cards]);
 
-  const totalFlashcards = totalShortcuts + portugueseFlashcards.length;
   const questionCoverage = totalQuestions
     ? Math.round((data.answeredUnique / totalQuestions) * 100)
     : 0;
@@ -126,7 +126,9 @@ export function PerformanceDashboard() {
   const quickActions = [
     { href: "/portugues", label: "Português", icon: Languages },
     { href: "/atalhos", label: "Atalhos", icon: Layers3 },
+    { href: "/flashcards", label: "Flashcards", icon: Layers3 },
     { href: "/questoes", label: "Questões", icon: BookOpenCheck },
+    { href: "/banca", label: "Mapa da banca", icon: Compass },
     { href: "/simulado", label: "Simulado", icon: Clapperboard },
   ];
 

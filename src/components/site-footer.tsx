@@ -10,8 +10,9 @@ const columns = [
     links: [
       { href: "/portugues", label: "Língua Portuguesa" },
       { href: "/atalhos", label: "Guia de atalhos" },
-      { href: "/atalhos?view=flashcards", label: "Flashcards" },
+      { href: "/flashcards", label: "Flashcards" },
       { href: "/questoes", label: "Banco de questões" },
+      { href: "/banca", label: "Mapa da Banca COPESE" },
       { href: "/simulado", label: "Simulado" },
       { href: "/desempenho", label: "Meu desempenho" },
     ],

@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Clapperboard,
   Cloud,
+  Compass,
   GraduationCap,
   HandHeart,
   Languages,
@@ -18,7 +19,16 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { WhatsAppShare } from "@/components/whatsapp-share";
-import { prayers, studyAreas, subjects, totalQuestions, totalShortcuts } from "@/data";
+import {
+  bancaPatterns,
+  prayers,
+  studyAreas,
+  subjects,
+  totalBizus,
+  totalFlashcards,
+  totalQuestions,
+  totalShortcuts,
+} from "@/data";
 
 const modules = [
   {
@@ -40,11 +50,18 @@ const modules = [
     color: "bg-brand-50 text-brand",
   },
   {
-    href: "/atalhos?view=flashcards",
+    href: "/banca",
+    icon: Compass,
+    title: "Mapa da Banca COPESE",
+    description: `Perfil da banca, ${bancaPatterns.length} padrões de enunciado, temas quentes por disciplina e ${totalBizus} bizus para gabaritar a prova.`,
+    tag: "Estratégia • Bizus",
+    color: "bg-sky-50 text-sky-700",
+  },
+  {
+    href: "/flashcards",
     icon: Layers3,
     title: "Flashcards",
-    description:
-      "Vire o cartão, tente lembrar a função e marque o que já domina. A repetição transforma atalho em reflexo.",
+    description: `${totalFlashcards} cartões de conceitos de TI, Português, atalhos e bizus. Vire o cartão, tente lembrar e marque o que já domina.`,
     tag: "Memorização ativa",
     color: "bg-gold-soft text-[#8a681e]",
   },
@@ -142,14 +159,14 @@ export default function Home() {
             </h1>
 
             <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-slate-300 sm:text-lg">
-              Atalhos com flashcards, {totalQuestions} questões comentadas,
-              simulados e orações para estudar com técnica, constância e fé — da
-              primeira revisão até o dia da prova.
+              Flashcards de conceitos, atalhos e bizus, {totalQuestions}{" "}
+              questões comentadas, simulados e orações para estudar com técnica,
+              constância e fé — da primeira revisão até o dia da prova.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
-                href="/atalhos?view=flashcards"
+                href="/flashcards"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-navy shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-brand-50"
               >
                 <Layers3 className="h-4 w-4" />

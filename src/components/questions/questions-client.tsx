@@ -33,7 +33,7 @@ type ResponseState = {
   submitted: boolean;
 };
 
-type SourceFilter = "all" | "conceitos" | "atalhos";
+type SourceFilter = "all" | "conceitos" | "atalhos" | "copese";
 type StatusFilter = "all" | "novas" | "erradas" | "acertadas";
 
 const PAGE_SIZE = 10;
@@ -111,8 +111,11 @@ export function QuestionsClient() {
       if (level !== "all" && question.level !== level) return false;
 
       const isConcept = question.id.startsWith("conceito-");
+      const isShortcut = question.id.startsWith("atalho-");
+      const isCopese = question.id.startsWith("copese-");
       if (source === "conceitos" && !isConcept) return false;
-      if (source === "atalhos" && isConcept) return false;
+      if (source === "atalhos" && !isShortcut) return false;
+      if (source === "copese" && !isCopese) return false;
 
       const latest = latestByQuestion.get(question.id);
       if (status === "novas" && latest) return false;
@@ -204,7 +207,7 @@ export function QuestionsClient() {
           icon={BookOpenCheck}
           value={totalQuestions}
           label="questões no banco"
-          hint={`${questionStats.concepts} conceitos + ${questionStats.shortcuts} atalhos`}
+          hint={`${questionStats.concepts} conceitos + ${questionStats.shortcuts} atalhos + ${questionStats.copese} estilo COPESE`}
         />
         <StatCard
           icon={Target}
@@ -335,6 +338,10 @@ export function QuestionsClient() {
               {
                 id: "atalhos",
                 label: `Atalhos (${questionStats.shortcuts})`,
+              },
+              {
+                id: "copese",
+                label: `Estilo COPESE (${questionStats.copese})`,
               },
             ] as { id: SourceFilter; label: string }[]
           ).map((item) => (
